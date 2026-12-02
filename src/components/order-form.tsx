@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
+import { reachGoal } from "@/lib/analytics";
 import { site } from "@/config/site";
 import {
   budgets,
@@ -66,6 +67,7 @@ export function OrderForm() {
       });
       if (!response.ok) throw new Error(`Order request failed: ${response.status}`);
       setStatus({ kind: "sent", email: values.email.trim() });
+      reachGoal("order_sent");
       reset();
     } catch {
       setStatus({ kind: "failed" });

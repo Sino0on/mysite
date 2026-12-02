@@ -3,9 +3,11 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 import { PersonJsonLd } from "@/components/person-json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { YandexMetrika } from "@/components/yandex-metrika";
 import { site } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -45,6 +47,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: { siteName: t("common.name") },
     // Большая карточка с картинкой из opengraph-image.tsx вместо маленькой иконки.
     twitter: { card: "summary_large_image" },
+    verification: {
+      yandex: site.verification.yandex || undefined,
+      other: { "msvalidate.01": site.verification.bing },
+    },
   };
 }
 
@@ -76,6 +82,9 @@ export default async function LocaleLayout({ children, params }: Props) {
           </main>
           <SiteFooter />
         </NextIntlClientProvider>
+        <Suspense>
+          <YandexMetrika />
+        </Suspense>
       </body>
     </html>
   );

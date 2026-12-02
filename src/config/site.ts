@@ -2,6 +2,15 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   minBudgetUsd: 100,
 
+  // Номер счётчика Яндекс Метрики. Пока 0 — счётчик на сайт не ставится.
+  metrikaId: 0 as number,
+
+  // Коды подтверждения прав в вебмастерских кабинетах. Удалять нельзя: проверка повторяется.
+  verification: {
+    bing: "402758D4C69F82946FC7C88A9A81DCE8",
+    yandex: "" as string,
+  },
+
   contacts: {
     telegram: {
       label: "@sino0on",
