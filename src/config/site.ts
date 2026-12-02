@@ -8,7 +8,7 @@ export const site = {
   // Коды подтверждения прав в вебмастерских кабинетах. Удалять нельзя: проверка повторяется.
   verification: {
     bing: "402758D4C69F82946FC7C88A9A81DCE8",
-    yandex: "" as string,
+    yandex: "460334921bb21f50" as string,
   },
 
   contacts: {
